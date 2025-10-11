@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Transparence | Soutien Séisme Hawz</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="https://upload.wikimedia.org/wikipedia/commons/6/6b/Armoiries_du_Maroc.svg">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Merriweather:wght@700&display=swap" rel="stylesheet">
+    <style>
+        body { margin: 0; font-family: 'Roboto', Arial, sans-serif; background: #f4f5f7; color: #2d2d2d; }
+        header { background: linear-gradient(90deg, #c1272d 70%, #175941 100%); color: white; padding: 0.8rem 2rem; display: flex; align-items: center; justify-content: space-between; }
+        header img { height: 60px; margin-right: 1rem; }
+        .gov-title { font-family: 'Merriweather', serif; font-size: 2rem; font-weight: 700; text-shadow: 1px 1px 5px #900; }
+        nav { display: flex; gap: 2rem; font-size: 1.1rem; }
+        nav a { color: #fff; text-decoration: none; font-weight: 700; position: relative; }
+        nav a::after { content: ''; display: block; width: 0; height: 2px; background: #ffda40; transition: width .2s; position: absolute; left: 0; bottom: -2px; }
+        nav a:hover::after { width: 100%; }
+        .main-banner {
+            background: url('https://images.unsplash.com/photo-1465101162946-4377e57745c3?auto=format&fit=crop&w=1200&q=80') center/cover;
+            min-height: 180px;
+            display: flex; align-items: center; justify-content: center; flex-direction: column;
+            color: white; text-align: center; position: relative;
+        }
+        .main-banner::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(180deg, rgba(193, 39, 45, 0.75), rgba(23, 89, 65, 0.65));
+            z-index: 1;
+        }
+        .banner-content { position: relative; z-index: 2; }
+        .banner-content h1 { font-family: 'Merriweather', serif; font-size: 2rem; margin: 0.5em 0 0.2em 0; text-shadow: 2px 2px 10px #900; }
+        .banner-content p { font-size: 1.1rem; margin-bottom: 1em; }
+        .transparency-section {
+            max-width: 900px;
+            margin: 2em auto;
+            padding: 1em;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 6px 24px rgba(193,39,45,0.08);
+        }
+        .transparency-section h2 { text-align: center; color: #175941; font-family: 'Merriweather', serif; margin-bottom: 1em; }
+        .reports-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .reports-list li {
+            background: #f7f6ef;
+            margin-bottom: 1em;
+            border-radius: 8px;
+            padding: 1.2em 1em;
+            box-shadow: 0 2px 12px rgba(193,39,45,0.05);
+            display: flex;
+            align-items: center;
+            gap: 1em;
+        }
+        .reports-list li .icon {
+            font-size: 2em;
+            color: #c1272d;
+        }
+        .reports-list li .report-content {
+            flex: 1;
+        }
+        .reports-list li .report-title {
+            font-weight: bold;
+            color: #175941;
+            margin-bottom: .2em;
+        }
+        .reports-list li .report-date {
+            font-size: .95em;
+            color: #666;
+        }
+        .reports-list li a {
+            color: #c1272d;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .reports-list li a:hover {
+            text-decoration: underline;
+        }
+        .note {
+            margin-top: 2em;
+            background: #fff3cd;
+            color: #856404;
+            border-radius: 8px;
+            padding: 1em 1.2em;
+        }
+        footer {
+            background: #175941;
+            color: #fff;
+            text-align: center;
+            padding: 1.4rem;
+            font-size: 1rem;
+            margin-top: 3em;
+        }
+        @media (max-width: 700px) {
+            .main-banner h1 { font-size: 1.3rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div style="display:flex;align-items:center;">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/Armoiries_du_Maroc.svg" alt="Armoiries du Maroc">
+            <span class="gov-title">Royaume du Maroc – Portail Officiel d'Aide</span>
+        </div>
+        <nav>
+            <a href="index.html">Accueil</a>
+            <a href="relief.html">Aide Gouvernementale</a>
+            <a href="temoignages.html">Témoignages</a>
+            <a href="transparence.html">Transparence</a>
+            <a href="#">Contact</a>
+        </nav>
+    </header>
+
+    <section class="main-banner">
+        <div class="banner-content">
+            <h1>Transparence & Rapports</h1>
+            <p>
+                Découvrez les rapports officiels, les audits et les données sur l’utilisation des ressources pour le soutien aux sinistrés du Hawz.
+            </p>
+        </div>
+    </section>
+
+    <section class="transparency-section">
+        <h2>Rapports et Documents Officiels</h2>
+        <ul class="reports-list">
+            <li>
+                <span class="icon">📄</span>
+                <div class="report-content">
+                    <div class="report-title">Rapport financier 2024</div>
+                    <div class="report-date">Publié le 1 mars 2025</div>
+                </div>
+                <a href="#">Télécharger</a>
+            </li>
+            <li>
+                <span class="icon">📊</span>
+                <div class="report-content">
+                    <div class="report-title">Audit des distributions d’aide</div>
+                    <div class="report-date">Publié le 10 avril 2025</div>
+                </div>
+                <a href="#">Télécharger</a>
+            </li>
+            <li>
+                <span class="icon">📝</span>
+                <div class="report-content">
+                    <div class="report-title">Liste des projets en cours</div>
+                    <div class="report-date">Mis à jour le 20 septembre 2025</div>
+                </div>
+                <a href="#">Voir</a>
+            </li>
+            <li>
+                <span class="icon">🔒</span>
+                <div class="report-content">
+                    <div class="report-title">Politique de confidentialité des bénéficiaires</div>
+                    <div class="report-date">Publié le 5 février 2025</div>
+                </div>
+                <a href="#">Lire</a>
+            </li>
+        </ul>
+        <div class="note">
+            Tous les documents sont disponibles sur demande auprès du Ministère de l’Intérieur. La transparence est notre priorité.
+        </div>
+    </section>
+
+    <footer>
+        &copy; 2025 Royaume du Maroc | Ministère de l'Intérieur. Tous droits réservés.
+    </footer>
+</body>
+</html>

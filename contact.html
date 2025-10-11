@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Contact | Soutien Séisme Hawz</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="https://upload.wikimedia.org/wikipedia/commons/6/6b/Armoiries_du_Maroc.svg">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Merriweather:wght@700&display=swap" rel="stylesheet">
+    <style>
+        body { margin: 0; font-family: 'Roboto', Arial, sans-serif; background: #f4f5f7; color: #2d2d2d; }
+        header { background: linear-gradient(90deg, #c1272d 70%, #175941 100%); color: white; padding: 0.8rem 2rem; display: flex; align-items: center; justify-content: space-between; }
+        header img { height: 60px; margin-right: 1rem; }
+        .gov-title { font-family: 'Merriweather', serif; font-size: 2rem; font-weight: 700; text-shadow: 1px 1px 5px #900; }
+        nav { display: flex; gap: 2rem; font-size: 1.1rem; }
+        nav a { color: #fff; text-decoration: none; font-weight: 700; position: relative; }
+        nav a::after { content: ''; display: block; width: 0; height: 2px; background: #ffda40; transition: width .2s; position: absolute; left: 0; bottom: -2px; }
+        nav a:hover::after { width: 100%; }
+        .main-banner {
+            background: url('https://images.unsplash.com/photo-1465101162946-4377e57745c3?auto=format&fit=crop&w=1200&q=80') center/cover;
+            min-height: 150px;
+            display: flex; align-items: center; justify-content: center; flex-direction: column;
+            color: white; text-align: center; position: relative;
+        }
+        .main-banner::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(180deg, rgba(193, 39, 45, 0.7), rgba(23, 89, 65, 0.7));
+            z-index: 1;
+        }
+        .banner-content { position: relative; z-index: 2; }
+        .banner-content h1 { font-family: 'Merriweather', serif; font-size: 2rem; margin: 0.5em 0 0.2em 0; text-shadow: 2px 2px 10px #900; }
+        .contact-section {
+            max-width: 980px;
+            margin: 2em auto;
+            padding: 1em;
+            background: #fff;
+            border-radius: 14px;
+            box-shadow: 0 8px 32px rgba(193,39,45,0.09);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2em;
+        }
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.7em;
+            justify-content: center;
+            padding: 1.5em;
+            border-radius: 12px;
+            background: linear-gradient(120deg, #f4f5f7 60%, #ffda40 100%);
+            box-shadow: 0 2px 16px rgba(23,89,65,0.06);
+        }
+        .info-block {
+            display: flex;
+            align-items: center;
+            gap: 1em;
+            font-size: 1.08em;
+        }
+        .info-icon {
+            font-size: 2.1em;
+            color: #c1272d;
+            min-width: 38px;
+            text-align: center;
+        }
+        .urgent-block {
+            background: #fff3cd;
+            color: #856404;
+            border-radius: 8px;
+            padding: 1em;
+            font-weight: 700;
+            box-shadow: 0 2px 12px rgba(193,39,45,0.03);
+            border-left: 6px solid #c1272d;
+        }
+        .visit-block {
+            background: #e9f7ef;
+            color: #175941;
+            border-radius: 8px;
+            padding: 1em;
+            font-weight: 700;
+            box-shadow: 0 2px 12px rgba(23,89,65,0.03);
+            border-left: 6px solid #175941;
+        }
+        .contact-form-card {
+            background: #f7f6ef;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(193,39,45,0.08);
+            padding: 2em;
+            margin: auto 0;
+        }
+        .contact-form-card h2 {
+            text-align: center;
+            color: #c1272d;
+            font-family: 'Merriweather', serif;
+            margin-bottom: 1.1em;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2em;
+        }
+        .form-group {
+            position: relative;
+            margin-bottom: 1.2em;
+        }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 1em .9em .4em .9em;
+            border: 1.5px solid #ccc;
+            border-radius: 7px;
+            font-size: 1em;
+            background: #fff;
+            font-family: 'Roboto', Arial, sans-serif;
+            transition: border-color .2s;
+        }
+        .form-group textarea { min-height: 90px; }
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: #c1272d;
+            outline: none;
+        }
+        .form-group label {
+            position: absolute;
+            top: 12px;
+            left: 14px;
+            background: #fff;
+            padding: 0 4px;
+            color: #175941;
+            font-weight: 500;
+            font-size: 1em;
+            transition: .2s;
+            pointer-events: none;
+        }
+        .form-group input:focus + label,
+        .form-group input:not(:placeholder-shown) + label,
+        .form-group textarea:focus + label,
+        .form-group textarea:not(:placeholder-shown) + label {
+            top: -11px;
+            left: 8px;
+            color: #c1272d;
+            font-size: .91em;
+            font-weight: bold;
+            background: #f7f6ef;
+        }
+        button {
+            background: linear-gradient(90deg, #c1272d, #ffda40);
+            color: #175941;
+            font-weight: bold;
+            border: none;
+            border-radius: 7px;
+            padding: 1em;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: background .2s, color .2s;
+        }
+        button:hover {
+            background: linear-gradient(90deg, #175941, #c1272d);
+            color: #ffda40;
+        }
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 1em;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 1em;
+            display: none;
+        }
+        @media (max-width: 950px) {
+            .contact-section { grid-template-columns: 1fr; gap: 1em; padding: 1em; }
+            .contact-info, .contact-form-card { margin-bottom: 1.2em; }
+        }
+        @media (max-width: 700px) {
+            .main-banner h1 { font-size: 1.25rem; }
+            .contact-form-card { padding: 1em; }
+            .info-icon { font-size: 1.7em; min-width: 30px; }
+        }
+    </style>
+    <script>
+        function showSuccessMessage(e) {
+            e.preventDefault();
+            document.getElementById('success-message').style.display = 'block';
+        }
+    </script>
+</head>
+<body>
+    <header>
+        <div style="display:flex;align-items:center;">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/Armoiries_du_Maroc.svg" alt="Armoiries du Maroc">
+            <span class="gov-title">Royaume du Maroc – Portail Officiel d'Aide</span>
+        </div>
+        <nav>
+            <a href="index.html">Accueil</a>
+            <a href="relief.html">Aide Gouvernementale</a>
+            <a href="temoignages.html">Témoignages</a>
+            <a href="transparence.html">Transparence</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <section class="main-banner">
+        <div class="banner-content">
+            <h1>Contact & Assistance</h1>
+        </div>
+    </section>
+
+    <section class="contact-section">
+        <div class="contact-info">
+            <div class="urgent-block info-block">
+                <span class="info-icon">⚠️</span>
+                <div>
+                    <div> <strong>Hotline Urgence 24h/24 :</strong> <a href="tel:+212800654321">+212 800 654 321</a> </div>
+                    <div> Pour toute urgence liée au séisme du Hawz </div>
+                </div>
+            </div>
+            <div class="info-block">
+                <span class="info-icon">📞</span>
+                <div>
+                    <strong>Téléphone :</strong> <a href="tel:+212800123456">+212 800 123 456</a>
+                </div>
+            </div>
+            <div class="info-block">
+                <span class="info-icon">✉️</span>
+                <div>
+                    <strong>Email :</strong> <a href="mailto:relief@interieur.gov.ma">relief@interieur.gov.ma</a>
+                </div>
+            </div>
+            <div class="visit-block info-block">
+                <span class="info-icon">🏛️</span>
+                <div>
+                    <strong>Adresse :</strong><br>
+                    Ministère de l'Intérieur,<br>
+                    Avenue Mohammed V, Rabat, Maroc
+                </div>
+            </div>
+        </div>
+        <div class="contact-form-card">
+            <h2>Formulaire de contact</h2>
+            <form onsubmit="showSuccessMessage(event)">
+                <div class="form-group">
+                    <input type="text" id="name" name="name" required placeholder=" " autocomplete="name">
+                    <label for="name">Nom</label>
+                </div>
+                <div class="form-group">
+                    <input type="email" id="email" name="email" required placeholder=" " autocomplete="email">
+                    <label for="email">Adresse Email</label>
+                </div>
+                <div class="form-group">
+                    <textarea id="message" name="message" required placeholder=" "></textarea>
+                    <label for="message">Message</label>
+                </div>
+                <button type="submit">Envoyer</button>
+            </form>
+            <div id="success-message" class="success-message">
+                Merci pour votre message ! Nous vous répondrons dans les plus brefs délais.
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        &copy; 2025 Royaume du Maroc | Ministère de l'Intérieur. Tous droits réservés.
+    </footer>
+</body>
+</html>

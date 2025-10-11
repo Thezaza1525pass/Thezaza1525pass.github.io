@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Efforts d'Aide | Soutien Séisme Hawz</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="https://upload.wikimedia.org/wikipedia/commons/6/6b/Armoiries_du_Maroc.svg">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Merriweather:wght@700&display=swap" rel="stylesheet">
+    <style>
+        body { margin: 0; font-family: 'Roboto', Arial, sans-serif; background: #f4f5f7; color: #2d2d2d; }
+        header { background: linear-gradient(90deg, #c1272d 70%, #175941 100%); color: white; padding: 0.8rem 2rem; display: flex; align-items: center; justify-content: space-between; }
+        header img { height: 60px; margin-right: 1rem; }
+        .gov-title { font-family: 'Merriweather', serif; font-size: 2rem; font-weight: 700; text-shadow: 1px 1px 5px #900; }
+        nav { display: flex; gap: 2rem; font-size: 1.1rem; }
+        nav a { color: #fff; text-decoration: none; font-weight: 700; position: relative; }
+        nav a::after { content: ''; display: block; width: 0; height: 2px; background: #ffda40; transition: width .2s; position: absolute; left: 0; bottom: -2px; }
+        nav a:hover::after { width: 100%; }
+        .main-banner {
+            background: url('https://images.unsplash.com/photo-1465101162946-4377e57745c3?auto=format&fit=crop&w=1200&q=80') center/cover;
+            min-height: 280px;
+            display: flex; align-items: center; justify-content: center; flex-direction: column;
+            color: white; text-align: center; position: relative;
+        }
+        .main-banner::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(180deg, rgba(193, 39, 45, 0.75), rgba(23, 89, 65, 0.65));
+            z-index: 1;
+        }
+        .banner-content { position: relative; z-index: 2; }
+        .banner-content h1 { font-family: 'Merriweather', serif; font-size: 2.4rem; margin: 0.6em 0 0.2em 0; text-shadow: 2px 2px 10px #900; }
+        .banner-content p { font-size: 1.2rem; margin-bottom: 1.2em; }
+        .timeline-section { max-width: 900px; margin: 2em auto; padding: 1em; background: #fff; border-radius: 10px; box-shadow: 0 6px 24px rgba(193,39,45,0.08); }
+        .timeline-section h2 { text-align: center; color: #c1272d; font-family: 'Merriweather', serif; margin-bottom: 1em; }
+        .timeline { border-left: 4px solid #175941; margin: 0 0 2em 2em; padding-left: 2em; }
+        .timeline-event {
+            position: relative;
+            margin-bottom: 2em;
+        }
+        .timeline-event::before {
+            content: '';
+            position: absolute;
+            left: -2.8em;
+            top: 0.4em;
+            width: 1.2em;
+            height: 1.2em;
+            background: #c1272d;
+            border-radius: 50%;
+            box-shadow: 0 1px 8px rgba(23,89,65,0.18);
+        }
+        .timeline-date {
+            font-size: 1.1em;
+            font-weight: 700;
+            color: #175941;
+        }
+        .impact-section {
+            background: #f7f6ef;
+            padding: 2em 0;
+        }
+        .impact-section h2 {
+            text-align: center;
+            color: #175941;
+            font-family: 'Merriweather', serif;
+            margin-bottom: 1em;
+        }
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2em;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .impact-card {
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 2px 12px rgba(193,39,45,0.09);
+            padding: 1.5em;
+            text-align: center;
+        }
+        .impact-card strong {
+            font-size: 2.1em;
+            color: #c1272d;
+            font-family: 'Merriweather', serif;
+        }
+        .impact-card span {
+            display: block;
+            margin-top: .4em;
+            color: #175941;
+            font-weight: 700;
+        }
+        .gallery {
+            padding: 2rem 0;
+            background: #fff;
+        }
+        .gallery h2 {
+            text-align: center;
+            font-family: 'Merriweather', serif;
+            color: #c1272d;
+            margin-bottom: 1.2em;
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .gallery-grid img {
+            width: 100%;
+            border-radius: 9px;
+            box-shadow: 0 2px 10px rgba(23,89,65,0.12);
+            object-fit: cover;
+            height: 180px;
+        }
+        footer {
+            background: #175941;
+            color: #fff;
+            text-align: center;
+            padding: 1.4rem;
+            font-size: 1rem;
+            margin-top: 3em;
+        }
+        @media (max-width: 700px) {
+            .main-banner h1 { font-size: 1.4rem; }
+            .timeline-section, .impact-section { padding: 1em 0; }
+            .gallery-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div style="display:flex;align-items:center;">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/Armoiries_du_Maroc.svg" alt="Armoiries du Maroc">
+            <span class="gov-title">Royaume du Maroc – Portail Officiel d'Aide</span>
+        </div>
+        <nav>
+            <a href="index.html">Accueil</a>
+            <a href="relief.html">Aide Gouvernementale</a>
+            <a href="#">Témoignages</a>
+            <a href="#">Transparence</a>
+            <a href="#">Contact</a>
+        </nav>
+    </header>
+
+    <section class="main-banner">
+        <div class="banner-content">
+            <h1>Efforts gouvernementaux d'aide</h1>
+            <p>
+                Guidé par la compassion et l'action, le gouvernement marocain apporte une aide coordonnée à la région du Hawz. Découvrez la chronologie des actions, l'impact et notre engagement continu.
+            </p>
+        </div>
+    </section>
+
+    <section class="timeline-section">
+        <h2>Chronologie des interventions</h2>
+        <div class="timeline">
+            <div class="timeline-event">
+                <span class="timeline-date">10 septembre 2023</span>
+                <div>Déploiement immédiat des équipes d’intervention dans la région du Hawz.</div>
+            </div>
+            <div class="timeline-event">
+                <span class="timeline-date">12 septembre 2023</span>
+                <div>Démarrage de la distribution de vivres, d’eau et de fournitures médicales.</div>
+            </div>
+            <div class="timeline-event">
+                <span class="timeline-date">18 septembre 2023</span>
+                <div>Mise en place d’abris temporaires et de camps médicaux.</div>
+            </div>
+            <div class="timeline-event">
+                <span class="timeline-date">1 octobre 2023</span>
+                <div>Lancement du programme de reconstruction des foyers et écoles.</div>
+            </div>
+            <div class="timeline-event">
+                <span class="timeline-date">1 décembre 2023</span>
+                <div>Extension des services de soutien communautaire et psychosocial.</div>
+            </div>
+            <div class="timeline-event">
+                <span class="timeline-date">15 mars 2024</span>
+                <div>Réouverture de la majorité des écoles et cliniques affectées.</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="impact-section">
+        <h2>Impact en chiffres</h2>
+        <div class="impact-grid">
+            <div class="impact-card">
+                <strong>12 450+</strong>
+                <span>Familles soutenues</span>
+            </div>
+            <div class="impact-card">
+                <strong>3 700</strong>
+                <span>Foyers reconstruits</span>
+            </div>
+            <div class="impact-card">
+                <strong>2 100</strong>
+                <span>Soins médicaux</span>
+            </div>
+            <div class="impact-card">
+                <strong>210</strong>
+                <span>Écoles rouvertes</span>
+            </div>
+            <div class="impact-card">
+                <strong>32 000+</strong>
+                <span>Repas distribués</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="gallery">
+        <h2>Galerie : Aide en action</h2>
+        <div class="gallery-grid">
+            <img src="https://images.unsplash.com/photo-1465101178521-c1a9136a3c8b?auto=format&fit=crop&w=800&q=80" alt="Bénévoles marocains">
+            <img src="https://images.unsplash.com/photo-1482062364825-616fd23b8fc1?auto=format&fit=crop&w=800&q=80" alt="Distribution alimentaire">
+            <img src="https://images.unsplash.com/photo-1503676382389-4809596d5290?auto=format&fit=crop&w=800&q=80" alt="Aide médicale">
+            <img src="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&fit=crop&w=800&q=80" alt="Reconstruction d'école">
+        </div>
+    </section>
+
+    <footer>
+        &copy; 2025 Royaume du Maroc | Ministère de l'Intérieur. Tous droits réservés.
+    </footer>
+</body>
+</html>
